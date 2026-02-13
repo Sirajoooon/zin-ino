@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>For Aya Zin Dyali ❤️</title>
+<style>
+  /* ... same styles as before ... */
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #ff758c, #ff7eb3);
+    text-align: center;
+    color: white;
+  }
+  h1 {
+    font-size: 48px;
+    margin-top: 50px;
+    position: relative;
+    z-index: 3;
+    text-shadow: 0 0 20px #ff2e63;
+    animation: glow 2s infinite alternate;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 20px #ff2e63, 0 0 30px #ff5e8e; }
+    to { text-shadow: 0 0 30px #ff5e8e, 0 0 40px #ff9aba; }
+  }
+  button {
+    font-size: 22px;
+    padding: 15px 35px;
+    margin: 20px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+    position: relative;
+    z-index: 3;
+  }
+  #yesBtn { background-color: #ff2e63; color: white; }
+  #noBtn { background-color: white; color: #ff2e63; position: absolute; }
+  #message {
+    display: none;
+    font-size: 24px;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 3;
+    white-space: pre-line;
+  }
+  .popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    color: #ff2e63;
+    padding: 30px;
+    border-radius: 25px;
+    font-size: 24px;
+    z-index: 5;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  }
+  .flower {
+    position: fixed;
+    top: -50px;
+    font-size: 24px;
+    animation: fall linear infinite;
+    z-index: 1;
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity:1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity:0; }
+  }
+  .heart {
+    position: fixed;
+    font-size: 24px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  #fireworks {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top:0;
+    left:0;
+    pointer-events:none;
+    z-index:4;
+  }
+  iframe { display: none; }
+  .floating-photo {
+    position: fixed;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 15px rgba(255, 46, 99, 0.8);
+    animation: floatPhotoAnim linear infinite;
+    z-index: 2;
+    pointer-events: none;
+  }
+  @keyframes floatPhotoAnim {
+    0% {
+      transform: translateY(0) translateX(0);
+      opacity: 1;
+    }
+    50% {
+      transform: translateY(20px) translateX(10px);
+      opacity: 0.8;
+    }
+    100% {
+      transform: translateY(0) translateX(0);
+      opacity: 1;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>Aya Zin Dyali 💖</h1>
+
+<button id="yesBtn">Yes ❤️</button>
+<button id="noBtn">No 😢</button>
+
+<div id="popup" class="popup">💖 You just made me the happiest person alive! 💖</div>
+
+<div id="message"></div>
+<canvas id="fireworks"></canvas>
+
+<!-- Background music iframe -->
+<iframe id="player" src="" allow="autoplay"></iframe>
+
+<!-- Floating Photo -->
+<img src="https://cdn.discordapp.com/attachments/1077998499955612722/1142920486465527824/IMG_0688.JPG" alt="Aya Zin Dyali" class="floating-photo" id="floatingPhoto" />
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const popup = document.getElementById("popup");
+const messageDiv = document.getElementById("message");
+const player = document.getElementById("player");
+const fireworksCanvas = document.getElementById("fireworks");
+const ctx = fireworksCanvas.getContext("2d");
+fireworksCanvas.width = window.innerWidth;
+fireworksCanvas.height = window.innerHeight;
+const floatingPhoto = document.getElementById("floatingPhoto");
+
+// Impossible No Button
+function moveNoBtn() {
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNoBtn);
+noBtn.addEventListener("click", e => { e.preventDefault(); moveNoBtn(); });
+document.addEventListener("mousemove", e => {
+  const rect = noBtn.getBoundingClientRect();
+  const distance = Math.hypot(
+    e.clientX - (rect.left + rect.width/2),
+    e.clientY - (rect.top + rect.height/2)
+  );
+  if(distance<120) moveNoBtn();
+});
+
+// Floating Flowers
+function createFlower() {
+  const f = document.createElement("div");
+  f.classList.add("flower");
+  f.innerHTML = "🌸";
+  f.style.left = Math.random() * 100 + "vw";
+  f.style.animationDuration = (3 + Math.random() * 5) + "s";
+  document.body.appendChild(f);
+  setTimeout(() => f.remove(), 8000);
+}
+setInterval(createFlower, 200);
+
+// Floating Hearts
+function createHeart(x, y){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = x + "px";
+  heart.style.top = y + "px";
+  document.body.appendChild(heart);
+  let top = y;
+  const anim = setInterval(()=>{
+    top -=2;
+    heart.style.top = top + "px";
+    heart.style.opacity -= 0.02;
+    if(top<0){
+      clearInterval(anim);
+      heart.remove();
+    }
+  },30);
+}
+
+// Animate floating photo randomly side to side and up/down gently
+let floatPhotoX = Math.random() * (window.innerWidth - 120);
+let floatPhotoY = Math.random() * (window.innerHeight - 120);
+let floatPhotoVX = (Math.random() * 0.5) + 0.2;
+let floatPhotoVY = (Math.random() * 0.3) + 0.1;
+
+function animateFloatingPhoto() {
+  floatPhotoX += floatPhotoVX;
+  floatPhotoY += floatPhotoVY;
+
+  // bounce horizontally
+  if(floatPhotoX > window.innerWidth - 140 || floatPhotoX < 20) floatPhotoVX = -floatPhotoVX;
+  // bounce vertically
+  if(floatPhotoY > window.innerHeight - 140 || floatPhotoY < 20) floatPhotoVY = -floatPhotoVY;
+
+  floatingPhoto.style.left = floatPhotoX + "px";
+  floatingPhoto.style.top = floatPhotoY + "px";
+
+  requestAnimationFrame(animateFloatingPhoto);
+}
+animateFloatingPhoto();
+
+// Fireworks
+let fireworks = [];
+class Firework {
+  constructor(){
+    this.x = Math.random()*fireworksCanvas.width;
+    this.y = Math.random()*fireworksCanvas.height;
+    this.radius = 2 + Math.random()*3;
+    this.color = `hsl(${Math.random()*360}, 100%, 70%)`;
+    this.vx = (Math.random()-0.5)*5;
+    this.vy = (Math.random()-0.5)*5;
+    this.life = 100;
+  }
+  update(){
+    this.x += this.vx;
+    this.y += this.vy;
+    this.life--;
+  }
+  draw(){
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.radius,0,Math.PI*2);
+    ctx.fillStyle=this.color;
+    ctx.fill();
+  }
+}
+
+function animateFireworks(){
+  ctx.clearRect(0,0,fireworksCanvas.width,fireworksCanvas.height);
+  fireworks.forEach((f,i)=>{
+    f.update();
+    f.draw();
+    if(f.life<=0) fireworks.splice(i,1);
+  });
+  requestAnimationFrame(animateFireworks);
+}
+animateFireworks();
+
+// Typing Animation - faster now!
+function typeMessage(text, element, callback){
+  let i=0;
+  element.innerHTML="";
+  const interval = setInterval(()=>{
+    element.innerHTML += text[i];
+    i++;
+    if(i>=text.length){
+      clearInterval(interval);
+      if(callback) callback();
+    }
+  }, 10); // Faster typing speed (10ms per char)
+}
+
+// Show Love Sequence
+yesBtn.addEventListener("click", ()=>{
+  popup.style.display = "block";
+  player.src="https://www.youtube.com/embed/kPa7bsKwL?autoplay=1&loop=1&playlist=kPa7bsKwL";
+
+  setTimeout(()=>{
+    popup.style.display = "none";
+    yesBtn.style.display="none";
+    noBtn.style.display="none";
+
+    const text = `Aya zin dyali 💕\n\nFrom the first moment you entered my life, everything changed in the most beautiful way.  
+The world feels softer, brighter, and warmer because you are in it.  
+
+Your smile is my sunshine on cloudy days.  
+Your voice is my favorite melody.  
+Your presence alone is enough to calm my heart.  
+
+With you, I feel safe. With you, I feel understood.  
+With you, I feel like I found the person my soul was searching for all along.  
+
+I promise to protect your heart the way I protect my own.  
+I promise to stand beside you in happiness and in hard times.  
+I promise to choose you every single day, without hesitation.  
+
+You are not just my Valentine.  
+You are my peace, my happiness, my future, and my forever.  
+
+And no matter what happens in life, always remember one thing…\n\nnxedek nma7nek 💋❤️`;
+
+    typeMessage(text, messageDiv, ()=>{
+      // Fireworks + hearts
+      for(let i=0;i<200;i++){
+        fireworks.push(new Firework());
+        createHeart(Math.random()*window.innerWidth, window.innerHeight);
+      }
+    });
+
+    messageDiv.style.display="block";
+  },2000);
+});
+</script>
+
+</body>
+</html>
